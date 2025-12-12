@@ -1,0 +1,20 @@
+{
+    "compilerOptions": {
+        "jsx": "react",
+        "outDir": "dist",
+        "target": "ES2020",
+        "module": "CommonJS",
+        "strict": false,
+        "esModuleInterop": true,
+        "skipLibCheck": true,
+        "noImplicitAny": false,
+        "moduleResolution": "node",
+        "baseUrl": ".",
+        "paths": {
+            "@react-email/*": ["./node_modules/@react-email/*"]
+        },
+        "resolveJsonModule": true
+    },
+    "include": ["src/**/*"],
+    "exclude": ["node_modules", "dist"]
+}

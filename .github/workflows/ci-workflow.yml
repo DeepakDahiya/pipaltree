@@ -1,0 +1,29 @@
+name: ci-workflow
+on:
+  push:
+    branches:    
+      - main
+  pull_request:
+    branches:    
+      - main
+  workflow_dispatch:
+
+jobs:
+  run_test_job:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source code
+        uses: actions/checkout@v3
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v1
+        with:
+          node-version: "14.x"
+
+      - name: Install packages
+        run: npm install
+
+      - run: sudo npm i -g ts-node
+
+      - name: Run tests
+        run: npm run test
